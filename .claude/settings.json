@@ -1,15 +1,86 @@
 {
-  "hooks": {
-    "PostToolUse": [
-      {
-        "matcher": "Edit|Write|MultiEdit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/pint.sh"
-          }
-        ]
+  "extraKnownMarketplaces": {
+    "tombroucke": {
+      "source": {
+        "source": "github",
+        "repo": "tombroucke/otomaties-ai-plugins"
       }
+    }
+  },
+  "enabledPlugins": {
+    "formatter@tombroucke": true,
+    "wordpress@tombroucke": true,
+    "bedrock@tombroucke": true,
+    "sage@tombroucke": true,
+    "acorn@tombroucke": true
+  },
+  "permissions": {
+    "allow": [
+      "Bash(wp cli version)",
+      "Bash(wp core version)",
+      "Bash(wp help *)",
+      "Bash(wp option get *)",
+      "Bash(wp option list *)",
+      "Bash(wp post list *)",
+      "Bash(wp post get *)",
+      "Bash(wp post-type list *)",
+      "Bash(wp taxonomy list *)",
+      "Bash(wp term list *)",
+      "Bash(wp menu list *)",
+      "Bash(wp plugin list *)",
+      "Bash(wp theme list *)",
+      "Bash(wp cron event list *)",
+      "Bash(wp rewrite list *)",
+      "Bash(wp rewrite flush *)",
+      "Bash(wp cache flush)",
+      "Bash(wp transient delete *)",
+      "Bash(wp i18n *)",
+      "Bash(wp acorn optimize:clear)",
+      "Bash(wp acorn view:clear)",
+      "Bash(wp acorn view:cache)"
+    ],
+    "deny": [
+      "Bash(wp --*)",
+      "Bash(wp *--exec*)",
+      "Bash(wp *--require*)",
+      "Bash(wp eval *)",
+      "Bash(wp eval-file *)",
+      "Bash(wp shell *)",
+      "Bash(wp package *)",
+      "Bash(wp db *)",
+      "Bash(wp search-replace *)",
+      "Bash(wp config *)",
+      "Bash(wp user *)",
+      "Bash(wp plugin install:*)",
+      "Bash(wp theme install:*)",
+      "Bash(wp acorn tinker *)",
+      "Bash(composer require:*)"
+    ]
+  },
+  "sandbox": {
+    "excludedCommands": [
+      "wp cli version",
+      "wp core version",
+      "wp help *",
+      "wp option get *",
+      "wp option list *",
+      "wp post list *",
+      "wp post get *",
+      "wp post-type list *",
+      "wp taxonomy list *",
+      "wp term list *",
+      "wp menu list *",
+      "wp plugin list *",
+      "wp theme list *",
+      "wp cron event list *",
+      "wp rewrite list *",
+      "wp rewrite flush *",
+      "wp cache flush",
+      "wp transient delete *",
+      "wp i18n *",
+      "wp acorn optimize:clear",
+      "wp acorn view:clear",
+      "wp acorn view:cache"
     ]
   }
 }
