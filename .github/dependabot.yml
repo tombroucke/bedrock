@@ -1,8 +1,49 @@
 version: 2
+
+registries:
+  otomaties:
+    type: composer-repository
+    url: https://otomaties.private-packages.com
+    username: ${{secrets.OTOMATIES_COMPOSER_USERNAME}}
+    password: ${{secrets.OTOMATIES_COMPOSER_PASSWORD}}
+
 updates:
 - package-ecosystem: composer
   directory: "/"
+  registries:
+    - otomaties
   schedule:
     interval: daily
     time: "07:00"
     timezone: Europe/Brussels
+  open-pull-requests-limit: 10
+  groups:
+    # WordPress core, WordPress plugins and Otomaties packages: all updates, majors included
+    wordpress:
+      patterns:
+        - "roots/wordpress*"
+        - "wp-plugin/*"
+        - "otomaties-plugin/*"
+        - "tombroucke/otomaties-*"
+    # Everything else: minor and patch only (majors get their own PR and need a manual review)
+    composer-other:
+      patterns:
+        - "*"
+      update-types:
+        - minor
+        - patch
+
+- package-ecosystem: npm
+  directory: "/"
+  schedule:
+    interval: weekly
+    day: monday
+    time: "07:00"
+    timezone: Europe/Brussels
+  groups:
+    npm-other:
+      patterns:
+        - "*"
+      update-types:
+        - minor
+        - patch
